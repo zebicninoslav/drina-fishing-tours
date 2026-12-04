@@ -1,0 +1,16 @@
+{
+	"name": "drina-fishing-tours",
+	"version": "1.0.0",
+	"description": "Booking for guided fishing trips: calendar, seats, WooCommerce payments.",
+	"author": "Ninoslav Zebic",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"start": "node scripts/build.mjs --watch"
+	},
+	"devDependencies": {
+		"esbuild": "^0.24.0"
+	}
+}

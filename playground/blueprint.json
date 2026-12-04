@@ -1,0 +1,49 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Drina Fishing Tours demo",
+		"description": "Book a guided fishing trip: pick a tour, a date with free seats and a departure. The admin calendar is under Drina Tours in wp-admin.",
+		"author": "zebicninoslav",
+		"categories": [
+			"Booking",
+			"Tours"
+		]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/zebicninoslav/drina-fishing-tours",
+				"ref": "main",
+				"path": "/"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); foreach ( glob( WP_PLUGIN_DIR . '/*/playground/setup.php' ) as $f ) { if ( false !== strpos( file_get_contents( $f ), '@package DrinaFishingTours' ) ) { require $f; } }"
+		}
+	]
+}

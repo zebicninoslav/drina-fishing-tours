@@ -1,0 +1,350 @@
+/* Shared tokens and controls for the booking widget and the admin app. */
+.dft-root,
+.dft-backdrop {
+	--dft-accent: #1f6f54;
+	--dft-accent-dark: #17563f;
+	--dft-accent-soft: #e7f3ee;
+	--dft-text: #14211c;
+	--dft-muted: #56655f;
+	--dft-line: #dfe6e2;
+	--dft-bg: #f5f7f4;
+	--dft-card: #fff;
+	--dft-sand: #f4ecdc;
+	--dft-amber: #a35a00;
+	--dft-amber-soft: #fdf1df;
+	--dft-red: #b42318;
+	--dft-red-soft: #fdecea;
+	--dft-radius: 14px;
+	color: var(--dft-text);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: left;
+}
+
+.dft-root *,
+.dft-root *::before,
+.dft-root *::after,
+.dft-backdrop * {
+	box-sizing: border-box;
+}
+
+.dft-root h1,
+.dft-root h2,
+.dft-root h3,
+.dft-root p,
+.dft-root dl,
+.dft-root dd,
+.dft-root ol,
+.dft-root ul {
+	margin: 0;
+	padding: 0;
+}
+
+.dft-root li {
+	list-style: none;
+}
+
+.dft-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+.dft-muted {
+	color: var(--dft-muted);
+	font-size: 14px;
+}
+
+.dft-center {
+	text-align: center;
+}
+
+.dft-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--dft-accent);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Buttons */
+.dft-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 46px;
+	padding: 10px 22px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.dft-button--primary {
+	background: var(--dft-accent);
+	color: #fff !important;
+}
+
+.dft-button--primary:hover:not(:disabled) {
+	background: var(--dft-accent-dark);
+}
+
+.dft-button--secondary {
+	border-color: #c5d0ca;
+	background: #fff;
+	color: var(--dft-text) !important;
+}
+
+.dft-button--secondary:hover:not(:disabled) {
+	border-color: var(--dft-text);
+}
+
+.dft-button--danger {
+	border-color: #f1c4c0;
+	background: #fff;
+	color: var(--dft-red) !important;
+}
+
+.dft-button--danger:hover:not(:disabled) {
+	border-color: var(--dft-red);
+}
+
+.dft-button--small {
+	min-height: 34px;
+	padding: 6px 12px;
+	font-size: 13px;
+}
+
+.dft-button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.dft-button.is-busy::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: dft-spin 0.7s linear infinite;
+}
+
+.dft-icon-button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--dft-line);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--dft-text);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.dft-icon-button:hover:not(:disabled) {
+	border-color: var(--dft-text);
+}
+
+.dft-icon-button:disabled {
+	cursor: default;
+	opacity: 0.35;
+}
+
+.dft-root :focus-visible,
+.dft-backdrop :focus-visible {
+	outline: 3px solid rgba(31, 111, 84, 0.45);
+	outline-offset: 2px;
+}
+
+/* Fields */
+.dft-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.dft-field__label {
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.dft-field__hint {
+	color: var(--dft-muted);
+	font-size: 13px;
+}
+
+.dft-root .dft-input,
+.dft-backdrop .dft-input {
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+	padding: 10px 13px;
+	border: 1px solid #c5d0ca;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--dft-text);
+	font: inherit;
+	font-size: 16px;
+	line-height: 1.4;
+	box-shadow: none;
+}
+
+.dft-root textarea.dft-input,
+.dft-backdrop textarea.dft-input {
+	resize: vertical;
+}
+
+.dft-input:focus {
+	border-color: var(--dft-accent);
+	outline: 3px solid rgba(31, 111, 84, 0.18);
+	outline-offset: 0;
+}
+
+/* States */
+.dft-loading {
+	display: grid;
+	place-items: center;
+	padding: 48px 0;
+}
+
+.dft-spinner {
+	width: 30px;
+	height: 30px;
+	border: 3px solid var(--dft-line);
+	border-top-color: var(--dft-accent);
+	border-radius: 50%;
+	animation: dft-spin 0.8s linear infinite;
+}
+
+@keyframes dft-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.dft-error {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--dft-red-soft);
+	color: #8a1c13;
+	font-size: 15px;
+}
+
+.dft-empty {
+	padding: 32px 16px;
+	color: var(--dft-muted);
+	text-align: center;
+}
+
+/* Dialog */
+.dft-dialog-open {
+	overflow: hidden;
+}
+
+.dft-backdrop {
+	position: fixed;
+	z-index: 100000;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	background: rgba(14, 22, 18, 0.5);
+}
+
+.dft-dialog {
+	display: flex;
+	flex-direction: column;
+	width: min(520px, 100%);
+	max-height: calc(100vh - 32px);
+	overflow: hidden;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.dft-dialog--wide {
+	width: min(680px, 100%);
+}
+
+.dft-dialog__header,
+.dft-dialog__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 20px;
+}
+
+.dft-dialog__header {
+	border-bottom: 1px solid var(--dft-line);
+}
+
+.dft-dialog__header .dft-icon-button {
+	border: 0;
+}
+
+.dft-dialog__title {
+	margin: 0;
+	font-size: 18px;
+}
+
+.dft-dialog__body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	overflow-y: auto;
+	padding: 20px;
+}
+
+.dft-dialog__footer {
+	justify-content: flex-end;
+	border-top: 1px solid var(--dft-line);
+}
+
+.dft-toast {
+	position: fixed;
+	z-index: 100001;
+	right: 20px;
+	bottom: 20px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	background: var(--dft-text, #14211c);
+	color: #fff;
+	font-weight: 600;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dft-toast--error {
+	background: #b42318;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dft-root *,
+	.dft-backdrop * {
+		transition: none !important;
+		animation-duration: 0.01ms !important;
+	}
+}
